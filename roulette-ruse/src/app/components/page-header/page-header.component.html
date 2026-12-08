@@ -1,0 +1,18 @@
+<ion-header>
+  <ion-toolbar>
+    <!-- @if is Angular's built-in control flow: the back button only appears when backHref is given -->
+    @if (backHref) {
+      <ion-buttons slot="start">
+        <ion-back-button [defaultHref]="backHref" text="Back"></ion-back-button>
+      </ion-buttons>
+    }
+    <ion-title>
+      <span class="logo" aria-hidden="true">◉</span>
+      <!-- {{ }} is interpolation: it shows the value of "heading" from the component class -->
+      <span>{{ heading }}</span>
+    </ion-title>
+    <ion-buttons slot="end">
+      <ng-content></ng-content>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>

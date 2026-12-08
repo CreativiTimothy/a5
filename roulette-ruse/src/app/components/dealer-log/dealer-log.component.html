@@ -1,0 +1,11 @@
+<section class="log-card">
+  <h2 class="log-title">{{ heading }}</h2>
+  <!-- #scrollBox is a template reference variable used by @ViewChild in the class -->
+  <ol class="log" #scrollBox role="log" aria-live="polite" aria-relevant="additions" [attr.aria-label]="heading + ' log'">
+    <!-- track entry.id lets Angular only add the new lines instead of redrawing the list,
+         which is also what makes screen readers announce only the new lines -->
+    @for (entry of entries; track entry.id) {
+      <li [class]="'line ' + entry.kind">{{ entry.text }}</li>
+    }
+  </ol>
+</section>

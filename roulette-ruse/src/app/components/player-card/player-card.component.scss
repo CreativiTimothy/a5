@@ -1,0 +1,154 @@
+:host {
+  display: block;
+}
+
+.player {
+  height: 100%;
+  padding: 10px 12px;
+  border-radius: 14px;
+  border: 2px solid var(--rr-border);
+  background: var(--rr-card);
+  box-shadow: 0 4px 12px var(--rr-shadow);
+  transition:
+    transform 0.2s ease,
+    opacity 0.3s ease,
+    border-color 0.2s ease;
+}
+
+// The player whose turn it is gets a glowing, pulsing border
+.current {
+  border-width: 3px;
+  border-color: var(--rr-brass);
+  transform: translateY(-3px);
+  animation: rr-pulse 1.6s ease-in-out infinite;
+}
+
+.out {
+  opacity: 0.5;
+  filter: grayscale(0.8);
+}
+
+.winner {
+  border-color: var(--rr-brass);
+  box-shadow: 0 0 22px var(--rr-brass);
+}
+
+// Shot! Shake the card
+.hit {
+  animation: rr-shake 0.5s ease-in-out;
+}
+
+.top {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+
+  ion-icon {
+    color: var(--rr-brass);
+    font-size: 20px;
+  }
+}
+
+.name {
+  margin: 0;
+  font-size: 1.05rem;
+  color: var(--rr-text);
+  overflow-wrap: anywhere; // long names wrap instead of being cut off on phones
+  flex: 1;
+}
+
+.turn-tag {
+  font-family: var(--rr-font-display);
+  font-size: 0.65rem;
+  padding: 2px 6px;
+  border-radius: 6px;
+  background: var(--ion-color-primary);
+  color: var(--ion-color-primary-contrast);
+}
+
+.trophy {
+  color: #ffd54f !important;
+}
+
+.hp {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 2px;
+  margin: 6px 0 4px;
+
+  ion-icon {
+    font-size: 18px;
+    color: var(--rr-muted);
+  }
+
+  ion-icon.full {
+    color: #e53950;
+  }
+}
+
+.hp-text {
+  margin-left: 6px;
+  font-family: var(--rr-font-display);
+  font-size: 0.85rem;
+}
+
+.ko {
+  margin: 8px 0;
+  font-family: var(--rr-font-display);
+  color: var(--rr-muted);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.status {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  min-height: 4px;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 0.7rem;
+  padding: 2px 7px;
+  border-radius: 6px;
+  font-weight: 600;
+}
+
+.shield {
+  background: #1565c0;
+  color: #ffffff;
+}
+
+.absorber {
+  background: #00695c;
+  color: #ffffff;
+}
+
+.revive {
+  background: #6a1b9a;
+  color: #ffffff;
+}
+
+.cuffed {
+  background: #424242;
+  color: #ffffff;
+  border: 1px solid #bdbdbd;
+}
+
+.items {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 6px;
+}
+
+.no-items {
+  font-size: 0.75rem;
+  color: var(--rr-muted);
+  font-style: italic;
+}

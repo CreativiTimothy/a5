@@ -1,0 +1,100 @@
+:host {
+  display: inline-block;
+}
+
+// A bullet shape: a rounded capsule with a pointed tip drawn by the .tip element
+.bullet {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 30px;
+  margin-left: 10px; // room for the tip
+  border-radius: 6px 4px 4px 6px;
+  font-family: var(--rr-font-display);
+  font-size: 0.7rem;
+  letter-spacing: 1px;
+  border: 2px solid rgba(0, 0, 0, 0.35);
+  animation: rr-pop-in 0.35s ease-out;
+}
+
+.tip {
+  position: absolute;
+  left: -12px;
+  top: 3px;
+  width: 16px;
+  height: 20px;
+  border-radius: 50% 0 0 50%;
+  background: var(--rr-brass);
+  border: 2px solid var(--rr-brass-dark);
+  border-right: none;
+}
+
+.live {
+  background-color: var(--rr-live);
+  color: var(--rr-live-ink);
+  box-shadow: 0 0 10px var(--rr-live-glow);
+}
+
+.blank {
+  background-color: var(--rr-blank);
+  color: var(--rr-blank-ink);
+  box-shadow: 0 0 8px var(--rr-blank-glow);
+  border-color: #777;
+}
+
+.unknown {
+  background-color: var(--rr-unknown);
+  color: #ffffff;
+  border-style: dashed;
+  border-color: var(--rr-muted);
+}
+
+.flame {
+  position: absolute;
+  top: -10px;
+  right: -8px;
+  font-size: 18px;
+  color: #ff9100;
+  filter: drop-shadow(0 0 4px #ff6d00);
+}
+
+// Inverter badge: a round marker in the bottom corner (theme primary colors, so it is readable in every theme)
+.flip {
+  position: absolute;
+  bottom: -9px;
+  right: -9px;
+  font-size: 14px;
+  padding: 2px;
+  border-radius: 50%;
+  color: var(--ion-color-primary-contrast);
+  background: var(--ion-color-primary);
+  border: 1px solid var(--ion-color-primary-contrast);
+}
+
+.sm {
+  width: 46px;
+  height: 22px;
+  font-size: 0.55rem;
+
+  .tip {
+    left: -9px;
+    top: 2px;
+    width: 11px;
+    height: 14px;
+  }
+}
+
+.lg {
+  width: 96px;
+  height: 42px;
+  font-size: 1rem;
+
+  .tip {
+    left: -16px;
+    top: 5px;
+    width: 20px;
+    height: 28px;
+  }
+}

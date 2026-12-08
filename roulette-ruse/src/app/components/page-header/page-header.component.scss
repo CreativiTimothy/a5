@@ -1,0 +1,25 @@
+ion-toolbar {
+  // A felt-green gradient instead of Ionic's flat default toolbar
+  --background: linear-gradient(180deg, var(--rr-felt-light), var(--rr-felt));
+}
+
+ion-title {
+  color: var(--rr-brass);
+  font-size: 1.3rem;
+}
+
+:host-context(.theme-light) ion-title {
+  color: #fff3d0; // light text on the green bar in the light theme
+}
+
+.logo {
+  // A little revolver-cylinder dot next to every title
+  color: var(--rr-burgundy);
+  margin-right: 6px;
+  text-shadow: 0 0 6px var(--rr-brass);
+}
+
+ion-back-button {
+  --color: var(--rr-brass);
+  font-family: var(--rr-font-display);
+}

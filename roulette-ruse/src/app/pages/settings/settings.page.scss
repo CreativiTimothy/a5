@@ -1,0 +1,83 @@
+.note {
+  color: var(--rr-muted);
+  margin-top: 0;
+}
+
+.panel {
+  margin-bottom: 14px;
+  padding: 4px 16px 12px;
+  border-radius: 14px;
+  border: 2px solid var(--rr-border);
+  background: var(--rr-card);
+
+  h2 {
+    font-size: 1.25rem;
+  }
+}
+
+ion-item {
+  --min-height: 56px;
+
+  ion-icon {
+    color: var(--rr-brass);
+  }
+}
+
+ion-toggle {
+  --track-background-checked: var(--rr-brass);
+  --handle-background-checked: #fff8e6;
+}
+
+.toggle-hint {
+  display: block;
+  font-size: 0.8rem;
+  color: var(--rr-muted);
+}
+
+.all-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 6px 0;
+}
+
+.warning {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  color: #ffb300;
+}
+
+:host-context(.theme-light) .warning {
+  color: #8a5300;
+}
+
+.label {
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+ion-segment {
+  --background: rgba(0, 0, 0, 0.2);
+  border: 2px solid var(--rr-border);
+  border-radius: 12px;
+}
+
+ion-segment-button {
+  --indicator-color: transparent;
+  --color: var(--rr-text);
+  --color-checked: var(--ion-color-primary-contrast);
+  min-height: 48px;
+  font-family: var(--rr-font-display);
+  text-transform: none;
+}
+
+// The chosen theme gets a solid fill (not just a thin underline) so it is easy to see
+ion-segment-button.segment-button-checked {
+  background: var(--ion-color-primary);
+  border-radius: 10px;
+}
+
+.danger-zone ion-button {
+  margin-bottom: 8px;
+}

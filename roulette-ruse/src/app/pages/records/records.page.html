@@ -1,0 +1,98 @@
+<app-page-header heading="Records"></app-page-header>
+
+<ion-content class="ion-padding">
+  <div class="page-wrap">
+    @if (records.totalGames() === 0) {
+      <section class="empty">
+        <ion-icon name="stats-chart" aria-hidden="true"></ion-icon>
+        <h2>No games yet</h2>
+        <p>Finished games are saved on this device and show up here.</p>
+      </section>
+    } @else {
+      <section class="panel" aria-labelledby="board-title">
+        <h2 id="board-title">Leaderboard</h2>
+        <p class="muted">{{ records.totalGames() }} game{{ records.totalGames() === 1 ? '' : 's' }} played on this device.</p>
+        <table class="board">
+          <caption class="sr-only">Wins per player</caption>
+          <thead>
+            <tr>
+              <th scope="col">#</th>
+              <th scope="col">Player</th>
+              <th scope="col">Wins</th>
+              <th scope="col">Games</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (row of records.leaderboard(); track row.name + row.isBot; let i = $index) {
+              <tr>
+                <td>{{ i + 1 }}</td>
+                <th scope="row">
+                  <ion-icon [name]="row.isBot ? 'hardware-chip' : 'person'" aria-hidden="true"></ion-icon>
+                  {{ row.name }}{{ row.isBot ? ' (bot)' : '' }}
+                </th>
+                <td>{{ row.wins }}</td>
+                <td>{{ row.games }}</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </section>
+
+      @if (records.itemTotals().length) {
+        <section class="panel" aria-labelledby="items-title">
+          <h2 id="items-title">Favorite items</h2>
+          <ul class="bars">
+            @for (t of records.itemTotals(); track t.type) {
+              <li>
+                <span class="bar-label">
+                  <ion-icon [name]="items[t.type].icon" aria-hidden="true"></ion-icon>
+                  {{ items[t.type].name }}
+                </span>
+                <!-- The bar width is set with a style binding; the number is also written out -->
+                <span class="bar-track" aria-hidden="true"><span class="bar" [style.width]="barWidth(t.count)"></span></span>
+                <span class="bar-count">{{ t.count }} use{{ t.count === 1 ? '' : 's' }}</span>
+              </li>
+            }
+          </ul>
+        </section>
+      }
+
+      <section aria-labelledby="history-title">
+        <h2 id="history-title">Match history</h2>
+        @for (match of records.records(); track match.id) {
+          <article class="match">
+            <header>
+              <div>
+                <h3>
+                  <ion-icon name="trophy" aria-hidden="true"></ion-icon>
+                  {{ match.winnerName }}{{ match.winnerIsBot ? ' (bot)' : '' }} won
+                </h3>
+                <!-- The date pipe turns the saved timestamp into a readable date -->
+                <p class="muted">
+                  {{ match.date | date: 'MMM d, y, h:mm a' }} · {{ match.mode === 'single' ? 'Singleplayer' : 'Multiplayer' }} ·
+                  {{ match.rounds }} round{{ match.rounds === 1 ? '' : 's' }}{{ match.suddenDeath ? ' (sudden death)' : '' }}
+                </p>
+              </div>
+              <button type="button" class="delete" [attr.aria-label]="'Delete the game won by ' + match.winnerName" (click)="deleteOne(match.id, match.winnerName)">
+                <ion-icon name="trash" aria-hidden="true"></ion-icon>
+              </button>
+            </header>
+            <ul class="match-players">
+              @for (p of match.players; track $index) {
+                <li [class.won]="p.won">
+                  <strong>{{ p.name }}</strong>: {{ p.won ? p.hpLeft + ' HP left' : 'knocked out' }}, {{ p.stats.shotsFired }} shots,
+                  {{ p.stats.itemsUsed }} items
+                </li>
+              }
+            </ul>
+          </article>
+        }
+      </section>
+
+      <ion-button color="danger" fill="outline" expand="block" (click)="clearAll()">
+        <ion-icon slot="start" name="trash" aria-hidden="true"></ion-icon>
+        Clear all records
+      </ion-button>
+    }
+  </div>
+</ion-content>

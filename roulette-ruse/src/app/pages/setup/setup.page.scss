@@ -1,0 +1,101 @@
+.note {
+  color: var(--rr-muted);
+  margin-top: 0;
+}
+
+.seats {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 12px;
+}
+
+// Each seat: number, name box, human/bot switch and remove button in one row that wraps on phones
+.seat {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  margin-bottom: 10px;
+  border: 2px solid var(--rr-border);
+  border-radius: 14px;
+  background: var(--rr-card);
+}
+
+.seat-number {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--rr-burgundy);
+  color: #fff;
+  font-family: var(--rr-font-display);
+}
+
+.name-item {
+  flex: 1 1 180px;
+  --background: transparent;
+  --padding-start: 0;
+}
+
+.kind {
+  display: flex;
+  border: 2px solid var(--rr-border);
+  border-radius: 12px;
+  overflow: hidden;
+
+  button {
+    min-height: 48px;
+    padding: 0 14px;
+    background: transparent;
+    color: var(--rr-text);
+    font-family: var(--rr-font-display);
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    cursor: pointer;
+  }
+
+  // The theme's primary color and its matching readable text color
+  button.on {
+    background: var(--ion-color-primary);
+    color: var(--ion-color-primary-contrast);
+  }
+}
+
+.remove {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 2px solid var(--rr-muted);
+  background: transparent;
+  color: var(--rr-text);
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.warning {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  color: #ffb300;
+}
+
+:host-context(.theme-light) .warning {
+  color: #8a5300;
+}
+
+.errors {
+  padding: 10px 10px 10px 28px;
+  border-radius: 10px;
+  border: 2px solid var(--ion-color-danger);
+  color: var(--rr-text);
+  background: rgba(229, 57, 53, 0.15);
+}
+
+.start {
+  margin-top: 16px;
+  font-size: 1.2rem;
+}

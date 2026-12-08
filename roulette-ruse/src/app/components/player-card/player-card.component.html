@@ -1,0 +1,57 @@
+<section
+  class="player"
+  [class.current]="isCurrent"
+  [class.out]="!player.alive"
+  [class.winner]="isWinner"
+  [class.hit]="hit"
+  [attr.aria-label]="summary"
+>
+  <header class="top">
+    <ion-icon [name]="player.isBot ? 'hardware-chip' : 'person'" aria-hidden="true"></ion-icon>
+    <h3 class="name">{{ player.name }}</h3>
+    @if (isCurrent && player.alive) {
+      <span class="turn-tag">TURN</span>
+    }
+    @if (isWinner) {
+      <ion-icon name="trophy" class="trophy" aria-hidden="true"></ion-icon>
+    }
+  </header>
+
+  @if (player.alive) {
+    <!-- HP as hearts AND as a number, so it doesn't depend on seeing the icons -->
+    <div class="hp" aria-hidden="true">
+      @for (full of hearts; track $index) {
+        <ion-icon [name]="full ? 'heart' : 'heart-outline'" [class.full]="full"></ion-icon>
+      }
+      <span class="hp-text">{{ player.hp }}/{{ maxHp }}</span>
+    </div>
+  } @else {
+    <div class="ko" aria-hidden="true"><ion-icon name="skull"></ion-icon> Knocked out</div>
+  }
+
+  <div class="status" aria-hidden="true">
+    @if (player.shield) {
+      <span class="badge shield"><ion-icon name="shield"></ion-icon> Shield</span>
+    }
+    @if (player.absorber) {
+      <span class="badge absorber"><ion-icon name="magnet"></ion-icon> Absorber</span>
+    }
+    @if (player.reviveArmed) {
+      <span class="badge revive"><ion-icon name="flask"></ion-icon> Revive</span>
+    }
+    @if (player.skipNext) {
+      <span class="badge cuffed"><ion-icon name="lock-closed"></ion-icon> Cuffed</span>
+    }
+  </div>
+
+  <!-- Every player's items are visible to everyone -->
+  <div class="items">
+    @for (item of player.items; track $index) {
+      <app-item-card [type]="item" mode="chip"></app-item-card>
+    } @empty {
+      @if (player.alive) {
+        <span class="no-items">No items</span>
+      }
+    }
+  </div>
+</section>

@@ -1,0 +1,18 @@
+<div class="stepper" role="group" [attr.aria-label]="label">
+  <div class="text">
+    <span class="label">{{ label }}</span>
+    @if (hint) {
+      <span class="hint">{{ hint }}</span>
+    }
+  </div>
+  <div class="controls">
+    <button type="button" class="step" [disabled]="value <= min" [attr.aria-label]="'Decrease ' + label" (click)="change(-1)">
+      <ion-icon name="remove" aria-hidden="true"></ion-icon>
+    </button>
+    <!-- aria-live makes screen readers say the new value after each press -->
+    <span class="value" aria-live="polite">{{ value }}</span>
+    <button type="button" class="step" [disabled]="value >= max" [attr.aria-label]="'Increase ' + label" (click)="change(1)">
+      <ion-icon name="add" aria-hidden="true"></ion-icon>
+    </button>
+  </div>
+</div>

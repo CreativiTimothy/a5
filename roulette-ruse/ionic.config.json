@@ -1,0 +1,7 @@
+{
+  "name": "roulette-ruse",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular-standalone"
+}

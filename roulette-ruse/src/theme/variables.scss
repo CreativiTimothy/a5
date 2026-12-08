@@ -1,0 +1,202 @@
+// For information on how to create your own theme, please refer to:
+// https://ionicframework.com/docs/theming/
+
+/*
+  Roulette Ruse color scheme: casino felt green, burgundy and brass gold.
+  The --rr-* variables are my own and are used throughout the app's .scss files.
+  The --ion-* variables replace Ionic's default colors (toolbars, tab bar, buttons, alerts...).
+
+  There are three themes, chosen in Settings. The SettingsService puts a class on the
+  <html> element ("theme-light" or "theme-contrast"); dark is the default with no class.
+  "colorblind" is a separate class that swaps the bullet colors.
+*/
+:root {
+  // Fonts. Body text keeps Ionic's readable system font; only headings/buttons use Rye.
+  --rr-font-display: 'Rye', Georgia, 'Times New Roman', serif;
+
+  // Dark "casino at night" theme (default)
+  --rr-bg: #0d1b14;
+  --rr-felt: #14402c;
+  --rr-felt-light: #1f5b3f;
+  --rr-card: #182a21;
+  --rr-border: #c9a24a;
+  --rr-brass: #e0bb5f;
+  --rr-brass-dark: #8a6a24;
+  --rr-burgundy: #8e1b2e;
+  --rr-text: #f3ead7;
+  --rr-muted: #bdb39b;
+  --rr-focus: #ffd54f;
+  --rr-shadow: rgba(0, 0, 0, 0.45);
+
+  // Bullet colors: live = red, blank = white (changed by color-blind mode)
+  --rr-live: #d32f2f;
+  --rr-live-ink: #ffffff;
+  --rr-live-glow: rgba(255, 82, 82, 0.65);
+  --rr-blank: #f5f5f5;
+  --rr-blank-ink: #222222;
+  --rr-blank-glow: rgba(255, 255, 255, 0.45);
+  --rr-unknown: #5f6b64;
+
+  // Ionic overrides
+  --ion-font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --ion-background-color: var(--rr-bg);
+  --ion-background-color-rgb: 13, 27, 20;
+  --ion-text-color: var(--rr-text);
+  --ion-text-color-rgb: 243, 234, 215;
+  --ion-toolbar-background: var(--rr-felt);
+  --ion-toolbar-color: var(--rr-text);
+  --ion-tab-bar-background: #0a140f;
+  --ion-tab-bar-color: var(--rr-muted);
+  --ion-tab-bar-color-selected: var(--rr-brass);
+  --ion-item-background: transparent;
+  --ion-card-background: var(--rr-card);
+  --ion-border-color: rgba(201, 162, 74, 0.35);
+  --ion-overlay-background-color: #1c2e25;
+
+  --ion-color-primary: #c9a24a;
+  --ion-color-primary-rgb: 201, 162, 74;
+  --ion-color-primary-contrast: #1a1208;
+  --ion-color-primary-contrast-rgb: 26, 18, 8;
+  --ion-color-primary-shade: #b18f41;
+  --ion-color-primary-tint: #ceab5c;
+
+  --ion-color-secondary: #8e1b2e;
+  --ion-color-secondary-rgb: 142, 27, 46;
+  --ion-color-secondary-contrast: #ffffff;
+  --ion-color-secondary-contrast-rgb: 255, 255, 255;
+  --ion-color-secondary-shade: #7d1828;
+  --ion-color-secondary-tint: #993243;
+
+  --ion-color-danger: #e53935;
+  --ion-color-danger-rgb: 229, 57, 53;
+  --ion-color-danger-contrast: #ffffff;
+  --ion-color-danger-contrast-rgb: 255, 255, 255;
+  --ion-color-danger-shade: #ca322f;
+  --ion-color-danger-tint: #e84d49;
+
+  --ion-color-medium: #9e9682;
+  --ion-color-medium-rgb: 158, 150, 130;
+  --ion-color-medium-contrast: #000000;
+  --ion-color-medium-contrast-rgb: 0, 0, 0;
+  --ion-color-medium-shade: #8b8472;
+  --ion-color-medium-tint: #a8a18f;
+
+  // Steps Ionic uses for input and toggle backgrounds (dark theme values)
+  --ion-color-step-50: #19271f;
+  --ion-color-step-100: #25332b;
+  --ion-color-step-150: #313e37;
+  --ion-color-step-200: #3d4a43;
+  --ion-color-step-250: #49564f;
+  --ion-color-step-300: #55615b;
+  --ion-color-step-350: #616d67;
+  --ion-color-step-400: #6d7873;
+  --ion-color-step-500: #858e89;
+  --ion-color-step-600: #9da5a1;
+  --ion-color-step-700: #b5bbb8;
+  --ion-color-step-800: #cdd1cf;
+  --ion-color-step-900: #e5e8e6;
+}
+
+// Light "saloon in daylight" theme
+:root.theme-light {
+  --rr-bg: #f3ead6;
+  --rr-felt: #2e6b4b;
+  --rr-felt-light: #3d805c;
+  --rr-card: #fffaf0;
+  --rr-border: #9a6f1c;
+  --rr-brass: #7a560f;
+  --rr-brass-dark: #5c400a;
+  --rr-text: #2a1d12;
+  --rr-muted: #5f5240;
+  --rr-focus: #0072b2;
+  --rr-shadow: rgba(60, 40, 10, 0.2);
+  --rr-blank: #ffffff;
+  --rr-blank-glow: rgba(0, 0, 0, 0.15);
+  --rr-unknown: #8c948f;
+
+  --ion-background-color: var(--rr-bg);
+  --ion-background-color-rgb: 243, 234, 214;
+  --ion-text-color: var(--rr-text);
+  --ion-text-color-rgb: 42, 29, 18;
+  --ion-toolbar-color: #fff8e6;
+  --ion-tab-bar-background: #fffaf0;
+  --ion-tab-bar-color: #6b5d48;
+  --ion-tab-bar-color-selected: #8e1b2e;
+  --ion-overlay-background-color: #fffaf0;
+  --ion-border-color: rgba(154, 111, 28, 0.35);
+  --ion-color-primary: #8e1b2e;
+  --ion-color-primary-rgb: 142, 27, 46;
+  --ion-color-primary-contrast: #ffffff;
+  --ion-color-primary-contrast-rgb: 255, 255, 255;
+  --ion-color-primary-shade: #7d1828;
+  --ion-color-primary-tint: #993243;
+  --ion-color-medium: #6b5d48;
+  --ion-color-medium-rgb: 107, 93, 72;
+  --ion-color-medium-contrast: #ffffff;
+  --ion-color-medium-contrast-rgb: 255, 255, 255;
+
+  --ion-color-step-50: #e9e0cc;
+  --ion-color-step-100: #ded5c2;
+  --ion-color-step-150: #d3cab8;
+  --ion-color-step-200: #c8bfad;
+  --ion-color-step-250: #bdb4a3;
+  --ion-color-step-300: #b2a999;
+  --ion-color-step-350: #a79e8e;
+  --ion-color-step-400: #9c9384;
+  --ion-color-step-500: #867e70;
+  --ion-color-step-600: #70685b;
+  --ion-color-step-700: #5a5347;
+  --ion-color-step-800: #443d32;
+  --ion-color-step-900: #2e281e;
+}
+
+// High-contrast theme: pure black and white with bright yellow accents (for low-vision players)
+:root.theme-contrast {
+  --rr-bg: #000000;
+  --rr-felt: #000000;
+  --rr-felt-light: #111111;
+  --rr-card: #000000;
+  --rr-border: #ffffff;
+  --rr-brass: #ffeb3b;
+  --rr-brass-dark: #ffeb3b;
+  --rr-burgundy: #ff5252;
+  --rr-text: #ffffff;
+  --rr-muted: #f0f0f0;
+  --rr-focus: #00e5ff;
+  --rr-shadow: transparent;
+  --rr-live: #ff1744;
+  --rr-unknown: #444444;
+
+  --ion-background-color: #000000;
+  --ion-background-color-rgb: 0, 0, 0;
+  --ion-text-color: #ffffff;
+  --ion-text-color-rgb: 255, 255, 255;
+  --ion-toolbar-background: #000000;
+  --ion-tab-bar-background: #000000;
+  --ion-tab-bar-color: #ffffff;
+  --ion-tab-bar-color-selected: #ffeb3b;
+  --ion-overlay-background-color: #000000;
+  --ion-border-color: #ffffff;
+  --ion-color-primary: #ffeb3b;
+  --ion-color-primary-rgb: 255, 235, 59;
+  --ion-color-primary-contrast: #000000;
+  --ion-color-primary-contrast-rgb: 0, 0, 0;
+  --ion-color-primary-shade: #e0cf34;
+  --ion-color-primary-tint: #ffed4e;
+  --ion-color-medium: #e0e0e0;
+  --ion-color-medium-contrast: #000000;
+}
+
+/*
+  Color-blind mode: red vs. white is swapped for the Okabe-Ito orange vs. sky blue,
+  two colors that stay different for the common kinds of color blindness.
+  Live bullets also get stripes (see global.scss), so color is never the only clue.
+*/
+:root.colorblind {
+  --rr-live: #e69f00;
+  --rr-live-ink: #000000;
+  --rr-live-glow: rgba(230, 159, 0, 0.7);
+  --rr-blank: #56b4e9;
+  --rr-blank-ink: #000000;
+  --rr-blank-glow: rgba(86, 180, 233, 0.6);
+}

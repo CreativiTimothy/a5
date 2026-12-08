@@ -1,0 +1,92 @@
+<app-page-header heading="How to Play"></app-page-header>
+
+<ion-content class="ion-padding">
+  <div class="page-wrap">
+    <!-- A small table of contents so screen-reader and keyboard users can jump to a section -->
+    <nav class="toc" aria-label="Rules sections">
+      @for (section of sections; track section.id) {
+        <button type="button" (click)="jump(section.id)">{{ section.label }}</button>
+      }
+    </nav>
+
+    <section class="rule" id="goal">
+      <h2>The goal</h2>
+      <p>
+        Be the last player standing. Everyone starts with <strong>{{ settings.settings().maxHp }} HP</strong>
+        (changeable in Settings). A player at 0 HP is knocked out.
+      </p>
+    </section>
+
+    <section class="rule" id="bullets">
+      <h2>Live and blank bullets</h2>
+      <div class="examples">
+        <div><app-bullet-chip kind="live" size="lg"></app-bullet-chip><p>Live: 1 damage</p></div>
+        <div><app-bullet-chip kind="blank" size="lg"></app-bullet-chip><p>Blank: harmless</p></div>
+        <div><app-bullet-chip kind="live" [lit]="true" size="lg"></app-bullet-chip><p>Lit live: 2 damage</p></div>
+        <div><app-bullet-chip kind="live" [inverted]="true" size="lg"></app-bullet-chip><p>Loaded live, inverted to blank</p></div>
+        <div><app-bullet-chip kind="unknown" size="lg"></app-bullet-chip><p>Still in the gun</p></div>
+      </div>
+      <p>
+        At the start of each round the dealer loads the gun and announces how many bullets are live and how many
+        are blank, but not their order. The order never changes unless an item changes it.
+      </p>
+    </section>
+
+    <section class="rule" id="turns">
+      <h2>Your turn</h2>
+      <ol>
+        <li>Use as many of your items as you like. Items don't use up your turn.</li>
+        <li>Shoot one bullet: at yourself or at any other player.</li>
+      </ol>
+      <ul>
+        <li><strong>Live bullet:</strong> the target loses HP and your turn ends.</li>
+        <li><strong>Blank at an opponent:</strong> your turn ends.</li>
+        <li><strong>Blank at yourself:</strong> you get an <em>extra turn</em>.</li>
+      </ul>
+      <p>Turns go clockwise through the seats.</p>
+    </section>
+
+    <section class="rule" id="rounds">
+      <h2>Rounds and sudden death</h2>
+      <ul>
+        <li>A round ends when the gun is empty. A random player starts the first round.</li>
+        <li>
+          The next round continues the turn order. If you earned an extra turn on the last bullet (or pulled it out
+          with Pliers), you start the next round.
+        </li>
+        <li>Each round, every player is dealt the same number of items (the items themselves can differ).</li>
+        <li>
+          After round {{ settings.settings().roundLimit }} comes <strong>sudden death</strong>: a single live bullet
+          does maximum damage. Only a Shield or Revive Potion can save you.
+        </li>
+        <li>You can hold at most {{ settings.settings().holdLimit }} items. Everyone can see everyone's items.</li>
+      </ul>
+    </section>
+
+    <section class="rule" id="items">
+      <h2>Items</h2>
+      <p>
+        Items marked "secret" only show their answer to you. When two or more people share the device, the game asks
+        everyone else to look away first.
+      </p>
+      <div class="item-list">
+        @for (type of itemTypes; track type) {
+          <app-item-card class="item-row" [type]="type" mode="info"></app-item-card>
+        }
+      </div>
+    </section>
+
+    <section class="rule" id="bots">
+      <h2>Bots</h2>
+      <p>Bots don't remember anything and play by simple rules:</p>
+      <ul>
+        <li>
+          A bot knows how many live and blank bullets are left (not the order). If live is at least blank, it shoots a
+          random other player. Otherwise it shoots itself.
+        </li>
+        <li>Each turn it may use a few random items, more often when it holds many usable items.</li>
+        <li>Bots never get the Magnifying Glass, Metal Sensor, Lasso, Inverter or Pliers.</li>
+      </ul>
+    </section>
+  </div>
+</ion-content>

@@ -1,0 +1,44 @@
+<!-- @switch shows only the block whose @case matches "mode" -->
+@switch (mode) {
+  @case ('chip') {
+    <span class="chip" [attr.aria-label]="info.name">
+      <ion-icon [name]="info.icon" aria-hidden="true"></ion-icon>
+      <span class="chip-name">{{ info.name }}</span>
+    </span>
+  }
+  @case ('action') {
+    <!-- A real <button> so it works with the keyboard and screen readers.
+         (click)="..." is event binding: it runs onUse() when the button is pressed. -->
+    <button
+      type="button"
+      class="action"
+      [disabled]="!!disabledReason || locked"
+      [attr.aria-label]="info.name + ': ' + info.short + (disabledReason ? '. Unavailable: ' + disabledReason : '')"
+      (click)="onUse()"
+    >
+      <ion-icon [name]="info.icon" aria-hidden="true"></ion-icon>
+      <span class="action-name">{{ info.name }}</span>
+      <span class="action-short">{{ disabledReason || info.short }}</span>
+      @if (info.privateReveal) {
+        <span class="secret-tag"><ion-icon name="eye-off" aria-hidden="true"></ion-icon> secret</span>
+      }
+    </button>
+  }
+  @case ('info') {
+    <div class="info">
+      <div class="info-icon" aria-hidden="true"><ion-icon [name]="info.icon"></ion-icon></div>
+      <div>
+        <h3>{{ info.name }}</h3>
+        <p>{{ info.rule }}</p>
+        <p class="tags">
+          @if (info.privateReveal) {
+            <span class="tag">Secret: only you see the answer</span>
+          }
+          @if (!info.botAllowed) {
+            <span class="tag">Humans only</span>
+          }
+        </p>
+      </div>
+    </div>
+  }
+}

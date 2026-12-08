@@ -1,0 +1,46 @@
+{
+  "name": "roulette-ruse",
+  "version": "1.0.0",
+  "author": "Roulette Ruse (IN4MATX 133 A5)",
+  "description": "Roulette Ruse: a pass-and-play bullet roulette game with items, built with Ionic + Angular",
+  "homepage": "https://ionicframework.com/",
+  "scripts": {
+    "ng": "ng",
+    "start": "ng serve",
+    "build": "ng build",
+    "watch": "ng build --watch --configuration development",
+    "test": "ng test --no-watch",
+    "test:watch": "ng test --watch"
+  },
+  "private": true,
+  "dependencies": {
+    "@angular/common": "21.2.27",
+    "@angular/compiler": "21.2.27",
+    "@angular/core": "21.2.27",
+    "@angular/forms": "21.2.27",
+    "@angular/platform-browser": "21.2.27",
+    "@angular/router": "21.2.27",
+    "@capacitor/android": "9.1.1",
+    "@capacitor/app": "9.0.2",
+    "@capacitor/core": "9.1.1",
+    "@capacitor/haptics": "9.0.0",
+    "@capacitor/preferences": "^9.0.2",
+    "@capacitor/status-bar": "9.0.2",
+    "@ionic/angular": "^9.0.0",
+    "ionicons": "^8.1.0",
+    "rxjs": "~7.8.0",
+    "tslib": "^2.3.0"
+  },
+  "devDependencies": {
+    "@angular/build": "21.2.32",
+    "@angular/cli": "21.2.32",
+    "@angular/compiler-cli": "21.2.27",
+    "@angular/language-service": "21.2.27",
+    "@capacitor/cli": "9.1.1",
+    "@ionic/angular-toolkit": "^13.0.0",
+    "@types/node": "^26.6.6",
+    "jsdom": "^31.0.0",
+    "typescript": "~5.9.0",
+    "vitest": "^4.0.8"
+  }
+}

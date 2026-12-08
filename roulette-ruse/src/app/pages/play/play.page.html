@@ -1,0 +1,56 @@
+<app-page-header heading="Roulette Ruse"></app-page-header>
+
+<ion-content class="ion-padding">
+  <div class="page-wrap">
+    <section class="hero">
+      <h1>Roulette Ruse</h1>
+      <p class="tagline">Load the gun. Read the table. Outsmart everyone.</p>
+      <div class="hero-bullets" aria-hidden="true">
+        <app-bullet-chip kind="live" size="lg"></app-bullet-chip>
+        <app-bullet-chip kind="unknown" size="lg"></app-bullet-chip>
+        <app-bullet-chip kind="blank" size="lg"></app-bullet-chip>
+      </div>
+    </section>
+
+    <!-- @if (saved(); as s) stores the value in "s" for use inside the block -->
+    @if (saved(); as s) {
+      <section class="resume-card" aria-labelledby="resume-title">
+        <h2 id="resume-title">Game in progress</h2>
+        <p>
+          Round {{ s.round }}{{ s.sudden ? ' (Sudden Death)' : '' }}: {{ s.names }}
+        </p>
+        <ion-button expand="block" (click)="resume()">
+          <ion-icon slot="start" name="play" aria-hidden="true"></ion-icon>
+          Resume game
+        </ion-button>
+      </section>
+    }
+
+    <div class="modes">
+      <button type="button" class="mode" (click)="start('single')">
+        <ion-icon name="hardware-chip" aria-hidden="true"></ion-icon>
+        <span class="mode-title">Singleplayer</span>
+        <span class="mode-desc">You against 1 to 3 bots</span>
+      </button>
+      <button type="button" class="mode" (click)="start('multi')">
+        <ion-icon name="people" aria-hidden="true"></ion-icon>
+        <span class="mode-title">Multiplayer</span>
+        <span class="mode-desc">2 to 4 players passing one device (bots optional)</span>
+      </button>
+    </div>
+
+    <section class="quick">
+      <h2>Table rules</h2>
+      <ul>
+        <li>Everyone starts with <strong>{{ settings.settings().maxHp }} HP</strong>.</li>
+        <li>
+          Each round the dealer loads {{ settings.settings().minBullets }} to {{ settings.settings().maxBullets }} bullets
+          and tells you how many are live, but not the order.
+        </li>
+        <li>Shoot an opponent, or risk yourself: a blank at yourself means you go again.</li>
+        <li>After round {{ settings.settings().roundLimit }}, it's sudden death: one live bullet knocks you out.</li>
+        <li>The last player standing wins.</li>
+      </ul>
+    </section>
+  </div>
+</ion-content>

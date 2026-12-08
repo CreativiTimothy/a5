@@ -1,0 +1,155 @@
+<app-page-header heading="Settings"></app-page-header>
+
+<ion-content class="ion-padding">
+  <div class="page-wrap">
+    <p class="note">Changes are saved on this device right away. Rule changes apply to the next new game.</p>
+
+    <section class="panel" aria-labelledby="rules-title">
+      <h2 id="rules-title">Game rules</h2>
+      <!-- The stepper component is re-used for every number setting.
+           [value] passes data in; (valueChange) receives the new value back. -->
+      <app-setting-stepper
+        label="Starting / max HP"
+        [min]="limits.maxHp.min"
+        [max]="limits.maxHp.max"
+        [value]="s().maxHp"
+        (valueChange)="set({ maxHp: $event })"
+      ></app-setting-stepper>
+      <app-setting-stepper
+        label="Fewest bullets per round"
+        [min]="limits.bullets.min"
+        [max]="limits.bullets.max"
+        [value]="s().minBullets"
+        (valueChange)="setMinBullets($event)"
+      ></app-setting-stepper>
+      <app-setting-stepper
+        label="Most bullets per round"
+        [min]="limits.bullets.min"
+        [max]="limits.bullets.max"
+        [value]="s().maxBullets"
+        (valueChange)="setMaxBullets($event)"
+      ></app-setting-stepper>
+      <app-setting-stepper
+        label="Fewest items dealt per round"
+        [min]="limits.items.min"
+        [max]="limits.items.max"
+        [value]="s().minItems"
+        (valueChange)="setMinItems($event)"
+      ></app-setting-stepper>
+      <app-setting-stepper
+        label="Most items dealt per round"
+        [min]="limits.items.min"
+        [max]="limits.items.max"
+        [value]="s().maxItems"
+        (valueChange)="setMaxItems($event)"
+      ></app-setting-stepper>
+      <app-setting-stepper
+        label="Most items a player can hold"
+        [min]="limits.holdLimit.min"
+        [max]="limits.holdLimit.max"
+        [value]="s().holdLimit"
+        (valueChange)="set({ holdLimit: $event })"
+      ></app-setting-stepper>
+      <app-setting-stepper
+        label="Rounds before sudden death"
+        hint="After this round, one live bullet does max damage"
+        [min]="limits.roundLimit.min"
+        [max]="limits.roundLimit.max"
+        [value]="s().roundLimit"
+        (valueChange)="set({ roundLimit: $event })"
+      ></app-setting-stepper>
+    </section>
+
+    <section class="panel" aria-labelledby="items-title">
+      <h2 id="items-title">Items that can be dealt</h2>
+      <div class="all-buttons">
+        <ion-button size="small" fill="outline" (click)="setAllItems(true)">Enable all</ion-button>
+        <ion-button size="small" fill="outline" (click)="setAllItems(false)">Disable all</ion-button>
+      </div>
+      @if (noItemsEnabled() && s().maxItems > 0) {
+        <p class="warning" role="alert">
+          <ion-icon name="warning" aria-hidden="true"></ion-icon>
+          No items are enabled, so nobody will be dealt items.
+        </p>
+      }
+      <ion-list>
+        @for (type of itemTypes; track type) {
+          <ion-item>
+            <ion-icon slot="start" [name]="items[type].icon" aria-hidden="true"></ion-icon>
+            <!-- ion-toggle is Ionic's on/off switch; (ionChange) runs when it is flipped -->
+            <ion-toggle [checked]="s().enabledItems[type]" (ionChange)="toggleItem(type, $event)">
+              {{ items[type].name }}
+              <span class="toggle-hint">{{ items[type].short }}</span>
+            </ion-toggle>
+          </ion-item>
+        }
+      </ion-list>
+    </section>
+
+    <section class="panel" aria-labelledby="names-title">
+      <h2 id="names-title">Default player names</h2>
+      <ion-list>
+        @for (name of s().playerNames; track $index; let i = $index) {
+          <ion-item>
+            <!-- (ionChange) fires when the user finishes editing the box -->
+            <ion-input
+              [label]="'Seat ' + (i + 1)"
+              labelPlacement="stacked"
+              [value]="name"
+              maxlength="16"
+              (ionChange)="setName(i, $event.detail.value)"
+            ></ion-input>
+          </ion-item>
+        }
+      </ion-list>
+    </section>
+
+    <section class="panel" aria-labelledby="feedback-title">
+      <h2 id="feedback-title">Sound and vibration</h2>
+      <ion-list>
+        <ion-item>
+          <ion-icon slot="start" name="phone-portrait" aria-hidden="true"></ion-icon>
+          <ion-toggle [checked]="s().vibration" (ionChange)="set({ vibration: $event.detail.checked })">Vibration</ion-toggle>
+        </ion-item>
+        <ion-item>
+          <ion-icon slot="start" name="volume-high" aria-hidden="true"></ion-icon>
+          <ion-toggle [checked]="s().sound" (ionChange)="set({ sound: $event.detail.checked })">Sound effects</ion-toggle>
+        </ion-item>
+      </ion-list>
+      <div class="all-buttons">
+        <ion-button size="small" fill="outline" (click)="testVibration()">Test vibration</ion-button>
+        <ion-button size="small" fill="outline" (click)="testSound()">Test sound</ion-button>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="display-title">
+      <h2 id="display-title">Display and accessibility</h2>
+      <p class="label" id="theme-label">Theme</p>
+      <ion-segment [value]="s().theme" (ionChange)="setTheme($event.detail.value)" aria-labelledby="theme-label">
+        <ion-segment-button value="dark"><ion-label>Dark</ion-label></ion-segment-button>
+        <ion-segment-button value="light"><ion-label>Light</ion-label></ion-segment-button>
+        <ion-segment-button value="contrast"><ion-label>High contrast</ion-label></ion-segment-button>
+      </ion-segment>
+      <ion-list>
+        <ion-item>
+          <ion-toggle [checked]="s().colorBlind" (ionChange)="set({ colorBlind: $event.detail.checked })">
+            Color-blind mode
+            <span class="toggle-hint">Orange (striped) live bullets and blue blank bullets</span>
+          </ion-toggle>
+        </ion-item>
+      </ion-list>
+    </section>
+
+    <section class="panel danger-zone" aria-labelledby="data-title">
+      <h2 id="data-title">Saved data</h2>
+      <ion-button expand="block" fill="outline" (click)="restoreDefaults()">
+        <ion-icon slot="start" name="refresh" aria-hidden="true"></ion-icon>
+        Restore default settings
+      </ion-button>
+      <ion-button expand="block" fill="outline" color="danger" (click)="clearAllData()">
+        <ion-icon slot="start" name="trash" aria-hidden="true"></ion-icon>
+        Delete all saved data
+      </ion-button>
+    </section>
+  </div>
+</ion-content>

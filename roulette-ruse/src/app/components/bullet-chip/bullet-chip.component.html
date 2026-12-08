@@ -1,0 +1,20 @@
+<!-- [class.x]="condition" adds the CSS class x only when the condition is true (class binding) -->
+<div
+  class="bullet"
+  role="img"
+  [attr.aria-label]="spokenLabel"
+  [class.live]="kind === 'live'"
+  [class.blank]="kind === 'blank'"
+  [class.unknown]="kind === 'unknown'"
+  [class.sm]="size === 'sm'"
+  [class.lg]="size === 'lg'"
+>
+  <span class="tip" aria-hidden="true"></span>
+  <span class="text" aria-hidden="true">{{ label }}</span>
+  @if (inverted) {
+    <ion-icon name="swap-vertical" class="flip" aria-hidden="true"></ion-icon>
+  }
+  @if (lit) {
+    <ion-icon name="flame" class="flame" aria-hidden="true"></ion-icon>
+  }
+</div>

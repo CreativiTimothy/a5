@@ -1,0 +1,158 @@
+<app-page-header [heading]="game.state() ? 'Round ' + game.state()!.round : 'Roulette Ruse'">
+  <ion-button fill="clear" (click)="leave()" aria-label="Leave the table">
+    <ion-icon slot="start" name="exit-outline" aria-hidden="true"></ion-icon>
+    Leave
+  </ion-button>
+</app-page-header>
+
+<ion-content class="ion-padding">
+  @if (game.state(); as g) {
+    <div class="page-wrap table">
+      <!-- Full-screen muzzle flash (red/orange for live, a faint white for a blank) -->
+      @if (flash()) {
+        <div class="flash" [class.live]="flash() === 'live'" aria-hidden="true"></div>
+      }
+
+      <!-- Banner: extra turn, starts next round, sudden death... (also read by screen readers) -->
+      @if (banner(); as b) {
+        <div class="banner" [class]="'banner ' + b.kind" role="status">{{ b.text }}</div>
+      }
+
+      <!-- The gun -->
+      <section class="gun" aria-labelledby="gun-title">
+        <div class="gun-head">
+          <h2 id="gun-title">The Gun</h2>
+          @if (g.suddenDeath) {
+            <span class="sudden">SUDDEN DEATH</span>
+          } @else {
+            <span class="round-count">Round {{ g.round }} of {{ g.config.roundLimit }}</span>
+          }
+        </div>
+        <p class="loaded">
+          Loaded this round:
+          <strong class="live-text">{{ g.roundLive }} live</strong> ·
+          <strong class="blank-text">{{ g.roundBlank }} blank</strong>
+          ({{ bulletsLeft() }} left)
+        </p>
+        <div class="chamber" aria-label="Bullets left in the gun, in secret order">
+          @for (n of hiddenBullets(); track n; let first = $first) {
+            <div class="slot" [class.current]="first">
+              <app-bullet-chip kind="unknown" [lit]="first && g.gun[0].lit" size="sm"></app-bullet-chip>
+              @if (first) {
+                <span class="slot-label">next</span>
+              }
+            </div>
+          }
+        </div>
+        @if (g.fired.length) {
+          <div class="fired">
+            <span class="fired-label">Revealed this round:</span>
+            @for (b of g.fired; track $index) {
+              <!-- An inverted bullet is shown as it was loaded, with the Inverter badge -->
+              <app-bullet-chip [kind]="(b.inverted ? !b.live : b.live) ? 'live' : 'blank'" [lit]="b.lit" [inverted]="!!b.inverted" size="sm"></app-bullet-chip>
+            }
+          </div>
+        }
+      </section>
+
+      <!-- Players: a row on laptops, wrapping 2 x 2 on phones -->
+      <section class="players" aria-label="Players">
+        @for (p of g.players; track p.id) {
+          <app-player-card
+            class="player-slot"
+            [player]="p"
+            [maxHp]="g.config.maxHp"
+            [isCurrent]="g.phase === 'playing' && p.id === g.currentIndex"
+            [isWinner]="g.winnerId === p.id"
+            [hit]="shakeId() === p.id"
+          ></app-player-card>
+        }
+      </section>
+
+      @if (g.phase === 'over') {
+        <!-- Game over -->
+        <section class="results" aria-labelledby="results-title">
+          <ion-icon name="trophy" class="big-trophy" aria-hidden="true"></ion-icon>
+          <h2 id="results-title">{{ winner()?.name ?? 'Nobody' }} wins!</h2>
+          <p>After {{ g.round }} round{{ g.round === 1 ? '' : 's' }}{{ g.suddenDeath ? ', in sudden death' : '' }}.</p>
+          <table class="stats">
+            <caption class="sr-only">Match stats</caption>
+            <thead>
+              <tr>
+                <th scope="col">Player</th>
+                <th scope="col">Shots</th>
+                <th scope="col">Hits</th>
+                <th scope="col">Damage taken</th>
+                <th scope="col">Items used</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (p of g.players; track p.id) {
+                <tr [class.won]="p.id === g.winnerId">
+                  <th scope="row">{{ p.name }}</th>
+                  <td>{{ p.stats.shotsFired }}</td>
+                  <td>{{ p.stats.livesHitOnOthers }}</td>
+                  <td>{{ p.stats.damageTaken }}</td>
+                  <td>{{ p.stats.itemsUsed }}</td>
+                </tr>
+              }
+            </tbody>
+          </table>
+          <div class="result-buttons">
+            <ion-button (click)="rematch()">
+              <ion-icon slot="start" name="refresh" aria-hidden="true"></ion-icon>
+              Rematch
+            </ion-button>
+            <ion-button fill="outline" (click)="newSetup()">New setup</ion-button>
+            <ion-button fill="clear" (click)="home()">Main menu</ion-button>
+          </div>
+        </section>
+      } @else if (humanTurn()) {
+        <!-- A human's turn: items, then shoot -->
+        <section class="actions" aria-labelledby="turn-title">
+          <h2 id="turn-title">{{ current()?.name }}'s turn</h2>
+
+          @if (current()!.items.length) {
+            <h3 class="sub">Use items (optional, any number)</h3>
+            <div class="hand">
+              @for (item of current()!.items; track $index; let i = $index) {
+                <app-item-card
+                  [type]="item"
+                  mode="action"
+                  [disabledReason]="whyCannotUse(i)"
+                  [locked]="game.busy()"
+                  (use)="useItem(i)"
+                ></app-item-card>
+              }
+            </div>
+          }
+
+          <h3 class="sub">Then pull the trigger</h3>
+          <div class="shoot-buttons">
+            <ion-button color="secondary" class="shoot self" [disabled]="game.busy()" (click)="shoot(current()!)">
+              Shoot yourself
+            </ion-button>
+            @for (t of targets(); track t.id) {
+              <ion-button class="shoot" [disabled]="game.busy()" (click)="shoot(t)">Shoot {{ t.name }}</ion-button>
+            }
+          </div>
+          <p class="hint">A blank at yourself gives you another turn. A live bullet ends your turn.</p>
+        </section>
+      } @else {
+        <!-- A bot's turn -->
+        <section class="actions bot-turn" aria-live="polite">
+          <ion-spinner name="dots" aria-hidden="true"></ion-spinner>
+          <h2>{{ current()?.name }} is thinking...</h2>
+        </section>
+      }
+
+      <app-dealer-log [entries]="g.log"></app-dealer-log>
+    </div>
+  } @else {
+    <div class="page-wrap empty">
+      <h2>No game in progress</h2>
+      <p>Start a new game from the Play tab.</p>
+      <ion-button (click)="home()">Go to Play</ion-button>
+    </div>
+  }
+</ion-content>

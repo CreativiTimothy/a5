@@ -1,0 +1,235 @@
+/*
+ * App Global CSS
+ * ----------------------------------------------------------------------------
+ * Put style rules here that you want to apply globally. These styles are for
+ * the entire app and not just one component. Additionally, this file can be
+ * used as an entry point to import other CSS/Sass files to be included in the
+ * output CSS.
+ * For more information on global stylesheets, visit the documentation:
+ * https://ionicframework.com/docs/layout/global-stylesheets
+ */
+
+/* Core CSS required for Ionic components to work properly */
+@import "@ionic/angular/css/core.css";
+
+/* Basic CSS for apps built with Ionic */
+@import "@ionic/angular/css/normalize.css";
+@import "@ionic/angular/css/structure.css";
+@import "@ionic/angular/css/typography.css";
+@import "@ionic/angular/css/display.css";
+
+/* Optional CSS utils that can be commented out */
+@import "@ionic/angular/css/padding.css";
+@import "@ionic/angular/css/float-elements.css";
+@import "@ionic/angular/css/text-alignment.css";
+@import "@ionic/angular/css/text-transformation.css";
+@import "@ionic/angular/css/flex-utils.css";
+
+/*
+  Roulette Ruse global styles. These replace Ionic's default look everywhere in the app:
+  the Rye display font on headings and buttons, brass borders, rounded cards and shadows.
+  Colors come from the variables in theme/variables.scss.
+*/
+
+// Headings, page titles and buttons use the unique display font
+h1,
+h2,
+h3,
+ion-title,
+.display-font {
+  font-family: var(--rr-font-display);
+  letter-spacing: 0.5px;
+  font-weight: normal; // Rye only has one weight
+}
+
+h2 {
+  color: var(--rr-brass);
+}
+
+ion-content {
+  // A soft felt-table glow in the middle of every page
+  --background: radial-gradient(ellipse at top, var(--rr-felt-light) 0%, var(--rr-bg) 70%);
+}
+
+:root.theme-contrast ion-content {
+  --background: #000000;
+}
+
+ion-toolbar {
+  // A brass line under every page header
+  border-bottom: 3px solid var(--rr-border);
+}
+
+ion-tab-bar {
+  border-top: 2px solid var(--rr-border);
+  height: 64px;
+}
+
+ion-tab-button {
+  font-family: var(--rr-font-display);
+  font-size: 0.8rem;
+}
+
+// Buttons: rounded with a brass outline and the display font
+ion-button {
+  --border-radius: 12px;
+  font-family: var(--rr-font-display);
+  text-transform: none;
+  letter-spacing: 0.5px;
+  min-height: 48px; // Google/Apple guidelines: touch targets at least 48px tall
+  font-size: 1rem;
+}
+
+ion-button.button-solid {
+  --box-shadow: 0 4px 0 var(--rr-brass-dark), 0 6px 12px var(--rr-shadow);
+}
+
+// Cards look like brass-trimmed casino placards
+ion-card {
+  border: 2px solid var(--rr-border);
+  border-radius: 14px;
+  box-shadow: 0 6px 16px var(--rr-shadow);
+  color: var(--rr-text);
+}
+
+ion-card-title {
+  font-family: var(--rr-font-display);
+  color: var(--rr-brass);
+}
+
+ion-list {
+  background: transparent !important;
+}
+
+ion-item {
+  --color: var(--rr-text);
+}
+
+ion-note {
+  color: var(--rr-muted);
+}
+
+// Alerts (pop-up dialogs) get the same brass trim
+ion-alert .alert-wrapper {
+  border: 2px solid var(--rr-border);
+  border-radius: 14px !important;
+}
+
+ion-alert .alert-title {
+  font-family: var(--rr-font-display);
+  color: var(--rr-brass);
+}
+
+// Alert body text uses the full text color (Ionic's default gray is too faint on the dark theme)
+ion-alert .alert-message,
+ion-alert .alert-sub-title,
+ion-alert .alert-radio-label {
+  color: var(--rr-text) !important;
+  font-size: 1rem;
+}
+
+ion-alert .alert-button {
+  font-family: var(--rr-font-display) !important;
+  text-transform: none !important; // !important beats Ionic's more specific default rule
+  color: var(--rr-brass) !important;
+}
+
+/*
+  Accessibility: a thick, high-visibility outline around whatever has keyboard focus,
+  so keyboard and switch-device users always know where they are.
+*/
+:focus-visible {
+  outline: 3px solid var(--rr-focus) !important;
+  outline-offset: 2px;
+}
+
+// Visually hidden but still read by screen readers
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+// Page content is centered and kept to a readable width on laptops
+.page-wrap {
+  max-width: 960px;
+  margin: 0 auto;
+}
+
+// Color-blind mode: live bullets also get diagonal stripes, so color is not the only difference
+:root.colorblind .bullet.live {
+  background-image: repeating-linear-gradient(45deg, rgba(0, 0, 0, 0.28) 0 4px, transparent 4px 9px);
+}
+
+/*
+  Animations (CSS @keyframes) used by the game table.
+  They are turned off for players whose device asks for reduced motion (see the media query below).
+*/
+@keyframes rr-shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  20% {
+    transform: translateX(-8px) rotate(-1deg);
+  }
+  40% {
+    transform: translateX(8px) rotate(1deg);
+  }
+  60% {
+    transform: translateX(-5px);
+  }
+  80% {
+    transform: translateX(5px);
+  }
+}
+
+@keyframes rr-flash {
+  0% {
+    opacity: 0.85;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes rr-pop-in {
+  0% {
+    transform: scale(0.6);
+    opacity: 0;
+  }
+  70% {
+    transform: scale(1.08);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes rr-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(224, 187, 95, 0.7);
+  }
+  50% {
+    box-shadow: 0 0 0 10px rgba(224, 187, 95, 0);
+  }
+}
+
+// Respect the operating system's "reduce motion" accessibility setting
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

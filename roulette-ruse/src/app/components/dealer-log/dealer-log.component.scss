@@ -1,0 +1,62 @@
+.log-card {
+  border: 2px solid var(--rr-border);
+  border-radius: 14px;
+  background: var(--rr-card);
+  padding: 8px 12px 10px;
+  box-shadow: 0 4px 12px var(--rr-shadow);
+}
+
+.log-title {
+  margin: 0 0 6px;
+  font-size: 1rem;
+}
+
+.log {
+  list-style: none;
+  margin: 0;
+  padding: 0 4px 0 0;
+  max-height: 190px;
+  overflow-y: auto;
+  font-size: 0.9rem;
+  line-height: 1.35;
+}
+
+.line {
+  padding: 4px 0 4px 10px;
+  border-left: 3px solid transparent;
+  border-bottom: 1px dotted rgba(201, 162, 74, 0.25);
+}
+
+// Each kind of message gets a colored edge (plus the words themselves say what happened)
+.round {
+  border-left-color: var(--rr-brass);
+  font-weight: 600;
+  color: var(--rr-brass);
+}
+
+.live {
+  border-left-color: var(--rr-live);
+}
+
+.blank {
+  border-left-color: var(--rr-blank);
+}
+
+.item {
+  border-left-color: #7e57c2;
+}
+
+.danger {
+  border-left-color: #ff1744;
+  font-weight: 700;
+}
+
+.win {
+  border-left-color: #ffd54f;
+  font-weight: 700;
+  color: var(--rr-brass);
+}
+
+.info {
+  color: var(--rr-muted);
+}

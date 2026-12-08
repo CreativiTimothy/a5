@@ -1,0 +1,59 @@
+.stepper {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 4px;
+  border-bottom: 1px dotted rgba(201, 162, 74, 0.35);
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
+}
+
+.label {
+  font-weight: 600;
+}
+
+.hint {
+  font-size: 0.8rem;
+  color: var(--rr-muted);
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.step {
+  width: 48px; // 48px touch targets (Google Material / Apple HIG minimum is 44-48)
+  height: 48px;
+  border-radius: 50%;
+  border: 2px solid var(--rr-border);
+  background: var(--rr-felt);
+  color: var(--rr-brass);
+  font-size: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+
+  &:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+  }
+}
+
+:host-context(.theme-light) .step {
+  color: #fff3d0;
+}
+
+.value {
+  min-width: 32px;
+  text-align: center;
+  font-family: var(--rr-font-display);
+  font-size: 1.3rem;
+  color: var(--rr-brass);
+}

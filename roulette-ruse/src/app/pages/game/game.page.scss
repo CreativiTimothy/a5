@@ -1,0 +1,287 @@
+.table {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding-bottom: 24px;
+}
+
+// Muzzle flash covering the whole screen for a moment
+.flash {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  pointer-events: none; // clicks pass straight through it
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.25), transparent 70%);
+  animation: rr-flash 0.6s ease-out forwards;
+}
+
+.flash.live {
+  background: radial-gradient(circle, rgba(255, 213, 79, 0.9) 0%, var(--rr-live-glow) 40%, transparent 75%);
+}
+
+// Big announcement banner across the table
+.banner {
+  position: fixed;
+  left: 50%;
+  top: 30%;
+  transform: translateX(-50%);
+  z-index: 60;
+  max-width: 90vw;
+  padding: 14px 26px;
+  border-radius: 14px;
+  border: 3px solid var(--rr-brass);
+  background: var(--rr-burgundy);
+  color: #fff8e6;
+  font-family: var(--rr-font-display);
+  font-size: clamp(1.1rem, 4vw, 1.7rem);
+  text-align: center;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+  pointer-events: none;
+  animation: rr-pop-in 0.4s ease-out;
+}
+
+.banner.extra,
+.banner.next-round {
+  background: #1b5e20;
+}
+
+.banner.sudden {
+  background: #000000;
+  color: #ff5252;
+  border-color: #ff5252;
+}
+
+.banner.skip {
+  background: #37474f;
+}
+
+// The gun panel
+.gun {
+  padding: 10px 14px 12px;
+  border-radius: 16px;
+  border: 3px solid var(--rr-border);
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.04) 25%, transparent 25%) 0 0 / 16px 16px,
+    var(--rr-felt);
+  color: #fff8e6;
+  box-shadow: inset 0 0 30px rgba(0, 0, 0, 0.45);
+}
+
+:host-context(.theme-contrast) .gun {
+  background: #000000;
+}
+
+.gun-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+
+  h2 {
+    margin: 0;
+    font-size: 1.2rem;
+    color: #ffe9a8;
+  }
+}
+
+.round-count {
+  font-family: var(--rr-font-display);
+  font-size: 0.85rem;
+  color: #ffe9a8;
+}
+
+.sudden {
+  font-family: var(--rr-font-display);
+  padding: 3px 10px;
+  border-radius: 8px;
+  background: #000;
+  color: #ff5252;
+  border: 2px solid #ff5252;
+}
+
+.loaded {
+  margin: 6px 0 8px;
+}
+
+// The counts are spelled out in words; color is only extra emphasis
+.live-text {
+  color: var(--rr-live);
+  text-shadow: 0 0 1px #000;
+}
+
+.blank-text {
+  color: var(--rr-blank);
+}
+
+.chamber {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 4px;
+  align-items: flex-end;
+}
+
+.slot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 4px;
+  border-radius: 8px;
+}
+
+.slot.current {
+  background: rgba(255, 233, 168, 0.18);
+  outline: 2px dashed #ffe9a8;
+}
+
+.slot-label {
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.fired {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px dashed rgba(255, 233, 168, 0.4);
+}
+
+.fired-label {
+  font-size: 0.8rem;
+  margin-right: 4px;
+}
+
+/*
+  Responsive player layout with flexbox:
+  on a laptop all players fit in one row; on a phone each card takes half the width (2 x 2).
+*/
+.players {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.player-slot {
+  flex: 1 1 200px;
+  min-width: 0;
+}
+
+@media (max-width: 600px) {
+  .player-slot {
+    flex: 1 1 calc(50% - 10px);
+  }
+}
+
+.actions {
+  padding: 12px 14px;
+  border-radius: 16px;
+  border: 2px solid var(--rr-brass);
+  background: var(--rr-card);
+
+  h2 {
+    margin: 0 0 6px;
+  }
+}
+
+.sub {
+  margin: 10px 0 6px;
+  font-size: 0.95rem;
+  color: var(--rr-muted);
+}
+
+.hand {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.shoot-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+
+  .shoot {
+    flex: 1 1 160px;
+    min-height: 56px;
+    font-size: 1.05rem;
+  }
+}
+
+.hint {
+  font-size: 0.8rem;
+  color: var(--rr-muted);
+  margin-bottom: 0;
+}
+
+.bot-turn {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  h2 {
+    margin: 0;
+    font-size: 1.1rem;
+  }
+}
+
+.results {
+  text-align: center;
+  padding: 16px;
+  border-radius: 16px;
+  border: 3px solid var(--rr-brass);
+  background: var(--rr-card);
+  animation: rr-pop-in 0.5s ease-out;
+
+  h2 {
+    font-size: 1.8rem;
+    margin: 4px 0;
+  }
+}
+
+.big-trophy {
+  font-size: 56px;
+  color: #ffd54f;
+  filter: drop-shadow(0 0 10px rgba(255, 213, 79, 0.7));
+}
+
+// Table borders for the match stats
+.stats {
+  width: 100%;
+  margin: 12px 0;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+
+  th,
+  td {
+    border: 1px solid var(--rr-border);
+    padding: 6px;
+  }
+
+  thead th {
+    background: var(--rr-felt);
+    color: #fff8e6;
+    font-weight: 600;
+  }
+
+  tr.won th,
+  tr.won td {
+    background: rgba(224, 187, 95, 0.18);
+    font-weight: 700;
+  }
+}
+
+.result-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+.empty {
+  text-align: center;
+  padding-top: 40px;
+}

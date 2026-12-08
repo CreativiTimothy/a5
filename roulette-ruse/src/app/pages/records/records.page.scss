@@ -1,0 +1,135 @@
+.empty {
+  text-align: center;
+  padding-top: 40px;
+
+  ion-icon {
+    font-size: 64px;
+    color: var(--rr-brass);
+  }
+}
+
+.muted {
+  color: var(--rr-muted);
+  margin: 2px 0;
+  font-size: 0.85rem;
+}
+
+.panel {
+  margin-bottom: 14px;
+  padding: 4px 16px 12px;
+  border-radius: 14px;
+  border: 2px solid var(--rr-border);
+  background: var(--rr-card);
+}
+
+.board {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 8px;
+
+  th,
+  td {
+    padding: 8px 6px;
+    text-align: left;
+    border-bottom: 1px solid var(--ion-border-color);
+  }
+
+  thead th {
+    font-family: var(--rr-font-display);
+    font-weight: normal;
+    color: var(--rr-brass);
+  }
+
+  tbody th {
+    font-weight: 600;
+  }
+}
+
+.bars {
+  list-style: none;
+  padding: 0;
+  margin: 8px 0 0;
+
+  li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    padding: 5px 0;
+  }
+}
+
+.bar-label {
+  flex: 0 0 160px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+
+  ion-icon {
+    color: var(--rr-brass);
+  }
+}
+
+.bar-track {
+  flex: 1 1 120px;
+  height: 14px;
+  border-radius: 7px;
+  background: rgba(0, 0, 0, 0.25);
+  overflow: hidden;
+}
+
+.bar {
+  display: block;
+  height: 100%;
+  border-radius: 7px;
+  background: linear-gradient(90deg, var(--rr-burgundy), var(--rr-brass));
+  transition: width 0.4s ease;
+}
+
+.bar-count {
+  flex: 0 0 64px;
+  font-size: 0.85rem;
+}
+
+.match {
+  margin-bottom: 10px;
+  padding: 10px 14px;
+  border-left: 6px solid var(--rr-brass);
+  border-radius: 10px;
+  background: var(--rr-card);
+  box-shadow: 0 3px 10px var(--rr-shadow);
+
+  header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  h3 {
+    margin: 0;
+    font-size: 1.05rem;
+    color: var(--rr-brass);
+  }
+}
+
+.delete {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid var(--rr-muted);
+  background: transparent;
+  color: var(--rr-text);
+  cursor: pointer;
+  flex: 0 0 auto;
+}
+
+.match-players {
+  margin: 6px 0 0;
+  padding-left: 18px;
+  font-size: 0.9rem;
+
+  li.won {
+    color: var(--rr-brass);
+  }
+}

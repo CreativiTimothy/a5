@@ -1,0 +1,64 @@
+.toc {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+
+  button {
+    padding: 8px 14px;
+    min-height: 44px;
+    border-radius: 999px;
+    border: 2px solid var(--rr-border);
+    background: transparent;
+    color: var(--rr-brass);
+    font-family: var(--rr-font-display);
+    font-size: 0.85rem;
+    cursor: pointer;
+  }
+
+  button:hover {
+    text-decoration: underline;
+  }
+}
+
+.rule {
+  margin-bottom: 14px;
+  padding: 4px 16px 10px;
+  border-radius: 14px;
+  border: 2px solid var(--rr-border);
+  background: var(--rr-card);
+  scroll-margin-top: 12px;
+  line-height: 1.5;
+
+  h2 {
+    margin-top: 12px;
+    font-size: 1.3rem;
+  }
+}
+
+.examples {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+
+  div {
+    text-align: center;
+  }
+
+  p {
+    margin: 6px 0 0;
+    font-size: 0.85rem;
+  }
+}
+
+.item-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.item-row {
+  display: block;
+  padding-bottom: 12px;
+  border-bottom: 1px dotted rgba(201, 162, 74, 0.35);
+}

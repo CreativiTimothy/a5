@@ -1,0 +1,64 @@
+<app-page-header [heading]="heading" backHref="/tabs/play"></app-page-header>
+
+<ion-content class="ion-padding">
+  <div class="page-wrap">
+    <h2>Seats at the table</h2>
+    <p class="note">Seats take turns clockwise, top to bottom. A random player goes first.</p>
+
+    <ol class="seats">
+      @for (seat of seats; track $index; let i = $index) {
+        <li class="seat">
+          <span class="seat-number" aria-hidden="true">{{ i + 1 }}</span>
+          <ion-item lines="none" class="name-item">
+            <!-- [(ngModel)] is two-way binding: typing updates seat.name, and changing seat.name updates the box -->
+            <ion-input
+              [(ngModel)]="seat.name"
+              [label]="'Seat ' + (i + 1) + ' name'"
+              labelPlacement="stacked"
+              maxlength="16"
+            ></ion-input>
+          </ion-item>
+          <div class="kind" role="group" [attr.aria-label]="'Seat ' + (i + 1) + ' player type'">
+            <!-- aria-pressed tells screen readers which of the two buttons is selected -->
+            <button type="button" [class.on]="!seat.isBot" [attr.aria-pressed]="!seat.isBot" (click)="setBot(i, false)">
+              <ion-icon name="person" aria-hidden="true"></ion-icon> Human
+            </button>
+            <button type="button" [class.on]="seat.isBot" [attr.aria-pressed]="seat.isBot" (click)="setBot(i, true)">
+              <ion-icon name="hardware-chip" aria-hidden="true"></ion-icon> Bot
+            </button>
+          </div>
+          @if (seats.length > 2) {
+            <button type="button" class="remove" [attr.aria-label]="'Remove seat ' + (i + 1)" (click)="removeSeat(i)">
+              <ion-icon name="close" aria-hidden="true"></ion-icon>
+            </button>
+          }
+        </li>
+      }
+    </ol>
+
+    @if (seats.length < 4) {
+      <ion-button fill="outline" (click)="addSeat()">
+        <ion-icon slot="start" name="add" aria-hidden="true"></ion-icon>
+        Add a seat ({{ seats.length }}/4)
+      </ion-button>
+    }
+
+    @if (itemWarning) {
+      <p class="warning"><ion-icon name="warning" aria-hidden="true"></ion-icon> {{ itemWarning }}</p>
+    }
+
+    <!-- role="alert" makes screen readers read the errors as soon as they appear -->
+    @if (errors.length) {
+      <ul class="errors" role="alert">
+        @for (error of errors; track error) {
+          <li>{{ error }}</li>
+        }
+      </ul>
+    }
+
+    <ion-button expand="block" class="start" (click)="start()">
+      <ion-icon slot="start" name="play" aria-hidden="true"></ion-icon>
+      Deal me in
+    </ion-button>
+  </div>
+</ion-content>
